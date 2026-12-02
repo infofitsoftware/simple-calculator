@@ -74,3 +74,18 @@
   color: red;
   text-align: center;
 }
+
+.button-group {
+  display: flex;
+  gap: 15px;
+}
+
+.button-group button {
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .button-group {
+    flex-direction: column;
+  }
+}

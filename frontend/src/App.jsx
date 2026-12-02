@@ -8,11 +8,12 @@ function App() {
   const [error, setError] = useState("");
 
   const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:8000";
+    import.meta.env.VITE_API_URL || "http://localhost:8000";
 
-  // Function to call FastAPI
-  const addNumbers = async () => {
+  // Common function for addition and subtraction
+  const calculateNumbers = async (operation) => {
     setError("");
+    setResult(null);
 
     if (number1 === "" || number2 === "") {
       setError("Please enter both numbers.");
@@ -20,7 +21,7 @@ function App() {
     }
 
     try {
-      const response = await fetch(`${API_URL}/add`, {
+      const response = await fetch(`${API_URL}/${operation}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -39,14 +40,14 @@ function App() {
 
       setResult(data.result);
     } catch (error) {
-      setError("Unable to connect to the backend.");
+      setError("Unable to complete the calculation.");
     }
   };
 
   return (
     <div className="calculator">
       <h1>Simple Calculator</h1>
-      <p className="subtitle">Add two numbers</p>
+      <p className="subtitle">Add or subtract two numbers</p>
 
       <label htmlFor="number1">Enter first number</label>
       <input
@@ -66,7 +67,15 @@ function App() {
         placeholder="Enter second number"
       />
 
-      <button onClick={addNumbers}>Add Numbers</button>
+      <div className="button-group">
+        <button onClick={() => calculateNumbers("add")}>
+          Add Numbers
+        </button>
+
+        <button onClick={() => calculateNumbers("subtract")}>
+          Subtract Numbers
+        </button>
+      </div>
 
       {error && <p className="error">{error}</p>}
 
