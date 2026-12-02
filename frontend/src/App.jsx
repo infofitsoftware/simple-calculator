@@ -7,6 +7,9 @@ function App() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
 
+  const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:8000";
+
   // Function to call FastAPI
   const addNumbers = async () => {
     setError("");
@@ -17,7 +20,7 @@ function App() {
     }
 
     try {
-      const response = await fetch("http://localhost:8000/add", {
+      const response = await fetch(`${API_URL}/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
